@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ReelFeed } from './components/ReelFeed.jsx';
+import { PlaybackMonitor } from './components/PlaybackMonitor.jsx';
+import { StressTestPanel } from './components/StressTestPanel.jsx';
 import { SAMPLE_REELS } from './data/reels.js';
 import { API_URL, fetchReels } from './lib/api.js';
 
@@ -32,5 +34,11 @@ export default function App() {
     return () => controller.abort();
   }, []);
 
-  return <ReelFeed reels={reels} source={source} />;
+  return (
+    <>
+      <ReelFeed reels={reels} source={source} />
+      <PlaybackMonitor />
+      {source === 'api' && <StressTestPanel reels={reels} />}
+    </>
+  );
 }
