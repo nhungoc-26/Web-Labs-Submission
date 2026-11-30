@@ -10,7 +10,7 @@ Mỗi repo cũ được đưa vào một thư mục con và **vẫn giữ nguyê
 | **Lab 2** | Foundations & Synchronous State | Quản lý state đồng bộ, cấu trúc UI component, luồng dữ liệu reactive (mini-React tự viết, state machine, TypeScript) | [`lab2/`](lab2) |
 | **Lab 3** | Asynchronous Hooks & REST APIs | Custom hook bất đồng bộ, gọi REST API, điều phối side-effect (AbortController, 4-state UI, chống race condition) | [`lab3/`](lab3) |
 | **Lab 4** | Full-Stack Contracts & Defense | Code contract end-to-end, React Router, Express + Mongoose 8, WCAG 2.2 AA, đồng hồ zero-drift | [`lab4/`](lab4) |
-| **Lab 5** | Reducers, Real-time & Agentic Web | `useReducer` thuần + tách Context, pagination zero-effect, container queries, Sprint 1 evidence dashboard | [`lab5/`](lab5) |
+| **Lab 5** | Reducers, Real-time & Agentic Web | `useReducer` thuần + tách Context, pagination zero-effect, container queries, Sprint 1 evidence dashboard; reels 100dvh + IntersectionObserver, Express 5 + Mongoose 8 `$inc` nguyên tử (Sprint 2) | [`lab5/`](lab5) |
 
 ## Repository Submission Tree
 
@@ -31,7 +31,7 @@ repository-root/
 │   ├── exercise/   ← nhungoc-26/lab4_ex          (ex 1.2 → ex 1.7)
 │   └── homework/   ← bài mới                     (hw1–hw3)
 └── lab5/
-    ├── exercise/   ← bài mới                     (ex 0.1 vs 0.2 - sprint1)
+    ├── exercise/   ← bài mới                     (ex 0.1 vs 0.2 - sprint1, ex 1.1 vs 1.2 - sprint2)
     └── homework/   ← (chưa có)
 ```
 
@@ -45,7 +45,7 @@ npm install
 npm run dev
 ```
 
-Riêng `lab4/homework/hw2` có backend Express + MongoDB, xem hướng dẫn trong `lab4/homework/hw2/README.md`.
+Riêng `lab4/homework/hw2` và `lab5/exercise/ex 1.1 vs 1.2 - sprint2` có backend Express + MongoDB, xem hướng dẫn trong README của từng bài.
 Các biến môi trường cần thiết được liệt kê trong [`.env.example`](.env.example).
 
 ## Repo gốc
