@@ -1,0 +1,49 @@
+/* ============================================================
+   Ex 3.2 – Modern refactor:
+   ❌ styled-components (CSS-in-JS runtime) + phosphor-react
+   ✅ Tailwind CSS v4 + CSS Modules (@apply, không tốn runtime) + lucide-react
+   Các file *.module.css dùng `@reference "../index.css"` để @apply theme này.
+   ============================================================ */
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0f1a;
+  --color-panel: #121a2b;
+  --color-panel-2: #1b2640;
+  --color-line: #253250;
+  --color-brand: #f5b301;
+  --color-on-brand: #1a1300;
+  --color-muted: #94a3b8;
+  --color-agent: #c4b5fd;
+  --color-danger: #f87171;
+  --color-ok: #4ade80;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-ink text-slate-100 antialiased;
+  }
+
+  /* WCAG 2.2 – 2.4.7 / 2.4.13: viền focus rõ, dày 3px */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
