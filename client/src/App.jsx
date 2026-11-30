@@ -2,6 +2,7 @@ import { Loader2 } from 'lucide-react';
 import { useAuth } from './hooks/useAuth.js';
 import { LoginScreen } from './components/LoginScreen.jsx';
 import { Workspace } from './components/Workspace.jsx';
+import { ConsentDialog } from './components/ConsentDialog.jsx';
 
 export default function App() {
   const { user, ready } = useAuth();
@@ -19,6 +20,8 @@ export default function App() {
       ) : (
         <LoginScreen />
       )}
+      {/* Modal xác nhận cho mọi hành động agent làm thay đổi state */}
+      <ConsentDialog />
     </>
   );
 }
