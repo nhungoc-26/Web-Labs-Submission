@@ -19,6 +19,9 @@ body {
   height: 100vh;               /* fallback */
   height: 100dvh;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;         /* màn hình rộng: cột reel nằm giữa */
   scroll-snap-type: y mandatory;
   overscroll-behavior-y: contain;
   scrollbar-width: none;
@@ -36,7 +39,9 @@ body {
   position: relative;
   height: 100vh;
   height: 100dvh;
-  width: 100%;
+  flex-shrink: 0;
+  /* Khung dọc 9:16, không kéo giãn hết bề ngang trên desktop */
+  width: min(100%, calc(100dvh * 9 / 16));
   scroll-snap-align: start;
   scroll-snap-stop: always;    /* không lướt quá 2 reel một lần */
   overflow: hidden;
@@ -170,7 +175,7 @@ body {
 
 /* ============ Sprint 2: Stress test ============ */
 .stress-fab {
-  position: fixed; left: 12px; bottom: 56px; z-index: 20;
+  position: fixed; left: 12px; top: max(64px, calc(env(safe-area-inset-top) + 56px)); z-index: 20;
   min-height: 44px; padding: 0 14px; border-radius: 999px; border: none;
   background: #f5b301; color: #1a1300; font-weight: 700; cursor: pointer;
 }
@@ -205,3 +210,13 @@ body {
 .stress__note { color: #94a3b8; font-size: 0.9rem; }
 .stress-fab:focus-visible, .stress__run:focus-visible, .stress__close:focus-visible,
 .hud__reset:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+
+.reel-card__error {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: min(85%, 320px); padding: 12px 14px; border-radius: 12px;
+  background: rgb(127 29 29 / 0.9); text-align: center; font-size: 0.9rem;
+}
+.reel-card__error code { font-size: 0.85em; }
+/* Chừa chỗ cho HUD ở cuối màn hình */
+.reel-card__info { bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px)); }
+.action-bar { bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)); }

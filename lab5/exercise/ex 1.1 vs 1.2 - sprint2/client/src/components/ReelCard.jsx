@@ -9,6 +9,7 @@ export function ReelCard({ reel }) {
   const videoRef = useRef(null);
   const [muted, setMuted] = useState(true); // autoplay chỉ được phép khi muted
   const [paused, setPaused] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   // Sprint 2: UI nối với PATCH /api/v2/reels/:id/endorse
   const petition = useEndorse(reel._id, reel.endorsements ?? 0);
@@ -68,7 +69,15 @@ export function ReelCard({ reel }) {
         preload="metadata"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
+        onError={() => setLoadError(true)}
+        onLoadedData={() => setLoadError(false)}
       />
+
+      {loadError && (
+        <p className="reel-card__error" role="alert">
+          Không tải được video. Kiểm tra lại <code>videoUrl</code> hoặc kết nối mạng.
+        </p>
+      )}
 
       {/* Lớp bấm play/pause: <button> thật để dùng được bằng bàn phím + screen reader */}
       <button

@@ -8,7 +8,7 @@ export const SAMPLE_REELS = [
     map: 'Erangel',
     caption: 'Handcam POV – spray control round 12',
     song: 'PGS Theme – Lo-fi',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+    videoUrl: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/360/Jellyfish_360_10s_1MB.mp4',
     endorsements: 1280,
   },
   {
@@ -18,7 +18,7 @@ export const SAMPLE_REELS = [
     map: 'Miramar',
     caption: 'Handcam POV – flick + recoil, không macro',
     song: 'Desert Wind – Synthwave',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+    videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
     endorsements: 942,
   },
   {
@@ -28,7 +28,7 @@ export const SAMPLE_REELS = [
     map: 'Taego',
     caption: 'Mouse cam + telemetry overlay',
     song: 'Night Drop – Ambient',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+    videoUrl: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4',
     endorsements: 577,
   },
   {
@@ -38,7 +38,7 @@ export const SAMPLE_REELS = [
     map: 'Rondo',
     caption: 'Handcam POV – 1v3 clutch zone cuối',
     song: 'Final Circle – Orchestral',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    videoUrl: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4',
     endorsements: 2105,
   },
   {
@@ -58,7 +58,7 @@ export const SAMPLE_REELS = [
     map: 'Vikendi',
     caption: 'Handcam POV – sniper quickscope',
     song: 'Snowfall – Piano',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+    videoUrl: 'https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4',
     endorsements: 88,
   },
 ];
