@@ -1,0 +1,207 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden; /* chỉ feed cuộn */
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ============ Viewport layout: 100dvh + scroll-snap ============ */
+.reel-feed {
+  height: 100vh;               /* fallback */
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  position: relative;
+}
+.reel-feed::-webkit-scrollbar { display: none; }
+
+.reel-feed__hint {
+  position: fixed; top: 12px; left: 50%; translate: -50% 0; z-index: 10;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgb(0 0 0 / 0.5); font-size: 0.75rem;
+}
+
+.reel-card {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;    /* không lướt quá 2 reel một lần */
+  overflow: hidden;
+  contain: layout paint;       /* cô lập layout/paint -> cuộn mượt */
+  background: #111;
+}
+
+.reel-card__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.reel-card__tap {
+  position: absolute; inset: 0;
+  background: transparent; border: none; cursor: pointer;
+  display: grid; place-items: center;
+  color: rgb(255 255 255 / 0.85);
+}
+.reel-card__tap:focus-visible { outline: 3px solid #38bdf8; outline-offset: -6px; }
+.reel-card__play { filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.6)); }
+
+.reel-card__mute {
+  position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px;
+}
+
+.reel-card__info {
+  position: absolute; left: 0; right: 80px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  padding: 0 16px;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.7);
+}
+.reel-card__author { font-size: 1rem; margin-bottom: 4px; }
+.reel-card__caption { font-size: 0.9rem; margin-bottom: 8px; }
+
+/* Gradient dưới để chữ dễ đọc */
+.reel-card::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 40%;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
+  pointer-events: none;
+}
+.reel-card > *:not(video):not(.reel-card__tap) { z-index: 2; }
+
+/* ============ Marquee bằng @keyframes ============ */
+.marquee {
+  overflow: hidden;
+  max-width: 220px;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee__track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 8s linear infinite;
+  will-change: transform;
+}
+.marquee__item { padding-right: 2.5rem; font-size: 0.85rem; }
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ============ Action bar ============ */
+.action-bar {
+  position: absolute; right: 12px;
+  bottom: max(32px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+}
+
+.icon-btn {
+  min-width: 48px; min-height: 48px;      /* ≥ 44px touch target */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px;
+  border: none; border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff; cursor: pointer;
+  padding: 6px;
+  transition: transform 0.15s ease;
+}
+.icon-btn:active { transform: scale(0.9); }
+.icon-btn:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.icon-btn--active { color: #f43f5e; }
+.icon-btn:disabled { cursor: progress; }
+.icon-btn__count { font-size: 0.75rem; font-weight: 600; }
+
+.toast {
+  position: absolute; right: 60px; bottom: 0; white-space: nowrap;
+  background: rgb(0 0 0 / 0.75); padding: 6px 10px; border-radius: 8px; font-size: 0.8rem;
+}
+
+/* Tôn trọng người dùng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  .icon-btn { transition: none; }
+}
+
+/* ============ Sprint 2: badge & player ============ */
+.reel-card__badge {
+  position: absolute; left: 16px; top: max(16px, env(safe-area-inset-top));
+  padding: 6px 10px; border-radius: 999px;
+  background: rgb(0 0 0 / 0.55); font-size: 0.8rem; font-weight: 600;
+}
+.reel-card__player {
+  margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+  background: #f5b301; color: #1a1300; font-size: 0.75rem;
+}
+
+.pill {
+  position: absolute; right: 60px; top: 10px; white-space: nowrap;
+  padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+}
+.pill--pending { background: #f5b301; color: #1a1300; }
+.pill--error { background: #ef4444; color: #fff; top: 40px; }
+
+/* ============ Sprint 2: HUD auto-pause ============ */
+.hud {
+  position: fixed; left: 50%; bottom: max(8px, env(safe-area-inset-bottom));
+  translate: -50% 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 6px 8px 6px 14px; border-radius: 999px;
+  background: rgb(0 0 0 / 0.75); font-size: 0.78rem;
+  border: 1px solid transparent;
+}
+.hud--ok { border-color: #22c55e; }
+.hud--bad { border-color: #ef4444; }
+.hud__reset {
+  min-height: 32px; padding: 0 12px; border-radius: 999px; border: none;
+  background: #334155; color: #fff; cursor: pointer;
+}
+
+/* ============ Sprint 2: Stress test ============ */
+.stress-fab {
+  position: fixed; left: 12px; bottom: 56px; z-index: 20;
+  min-height: 44px; padding: 0 14px; border-radius: 999px; border: none;
+  background: #f5b301; color: #1a1300; font-weight: 700; cursor: pointer;
+}
+.stress {
+  margin: auto; width: min(92vw, 420px);
+  padding: 20px; border: none; border-radius: 16px;
+  background: #121a2b; color: #e5e9f0;
+}
+.stress::backdrop { background: rgb(0 0 0 / 0.6); }
+.stress h2 { font-size: 1.1rem; margin-bottom: 12px; }
+.stress__field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 0.85rem; }
+.stress__field select,
+.stress__field input {
+  min-height: 44px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid #253250; background: #0a0f1a; color: inherit; font-size: 1rem;
+}
+.stress__run, .stress__close {
+  width: 100%; min-height: 44px; border-radius: 10px; border: none;
+  font-weight: 700; cursor: pointer; margin-top: 8px;
+}
+.stress__run { background: #f5b301; color: #1a1300; }
+.stress__run:disabled { opacity: 0.6; cursor: progress; }
+.stress__close { background: #253250; color: #fff; }
+.stress__result {
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 12px;
+  margin-top: 14px; font-size: 0.9rem;
+}
+.stress__result dt { color: #94a3b8; }
+.stress__result dd { font-weight: 600; }
+.stress__pass { color: #22c55e; }
+.stress__fail { color: #ef4444; }
+.stress__note { color: #94a3b8; font-size: 0.9rem; }
+.stress-fab:focus-visible, .stress__run:focus-visible, .stress__close:focus-visible,
+.hud__reset:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
