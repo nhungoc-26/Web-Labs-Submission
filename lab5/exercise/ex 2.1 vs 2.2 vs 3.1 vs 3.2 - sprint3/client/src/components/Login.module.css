@@ -1,0 +1,38 @@
+@reference "../index.css";
+
+.screen {
+  @apply grid min-h-dvh place-items-center p-6;
+}
+
+.card {
+  @apply w-full max-w-md rounded-2xl border border-line bg-panel p-8 shadow-xl;
+  border-left: 4px solid var(--color-brand);
+}
+
+.eyebrow {
+  @apply text-xs font-bold tracking-widest text-brand uppercase;
+}
+
+.title {
+  @apply mt-1 text-2xl font-bold break-words;
+}
+
+.text {
+  @apply mt-2 text-sm text-muted;
+}
+
+.button {
+  @apply mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 font-bold text-on-brand hover:brightness-110 disabled:cursor-progress disabled:opacity-60;
+}
+
+.error {
+  @apply mt-4 rounded-lg border border-danger p-3 text-sm text-danger;
+}
+
+.setup {
+  @apply mt-4 list-decimal space-y-1 pl-5 text-sm text-muted;
+}
+
+.code {
+  @apply rounded bg-panel-2 px-1 text-xs text-slate-100;
+}

@@ -1,0 +1,69 @@
+@reference "../index.css";
+
+.skip {
+  @apply sr-only rounded-lg bg-brand px-4 py-2 font-bold text-on-brand focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50;
+}
+
+.shell {
+  @apply grid h-dvh grid-rows-[auto_auto_1fr] md:grid-cols-[240px_1fr] md:grid-rows-[auto_1fr] xl:grid-cols-[240px_1fr_340px];
+}
+
+.header {
+  @apply flex flex-wrap items-center justify-between gap-3 border-b border-line bg-panel px-4 py-3 md:col-span-2 xl:col-span-3;
+}
+
+.brand {
+  @apply min-w-0;
+}
+
+.eyebrow {
+  @apply text-[0.65rem] font-bold tracking-widest text-brand uppercase;
+}
+
+.title {
+  @apply truncate text-lg font-bold;
+}
+
+.user {
+  @apply flex items-center gap-3 text-sm;
+}
+
+.role {
+  @apply rounded-full bg-panel-2 px-2 py-0.5 text-xs text-muted;
+}
+
+.iconButton {
+  @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-line bg-panel-2 px-3 text-sm hover:bg-line;
+}
+
+.sidebar {
+  @apply border-b border-line bg-panel md:border-r md:border-b-0;
+}
+
+.roomList {
+  @apply flex gap-1 overflow-x-auto p-2 md:flex-col;
+}
+
+.room {
+  @apply flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold text-muted hover:bg-panel-2;
+}
+
+.roomActive {
+  @apply bg-brand text-on-brand hover:bg-brand;
+}
+
+.main {
+  @apply flex min-h-0 flex-col;
+}
+
+.agent {
+  @apply hidden min-h-0 overflow-y-auto border-l border-line bg-panel xl:block;
+}
+
+.agentToggle {
+  @apply fixed right-4 bottom-24 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-agent px-4 font-bold text-ink shadow-lg xl:hidden;
+}
+
+.agentDrawer {
+  @apply fixed inset-y-0 right-0 z-30 w-full max-w-sm overflow-y-auto border-l border-line bg-panel shadow-2xl xl:hidden;
+}

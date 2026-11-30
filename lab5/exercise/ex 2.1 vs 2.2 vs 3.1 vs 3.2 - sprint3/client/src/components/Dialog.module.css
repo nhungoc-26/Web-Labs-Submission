@@ -1,0 +1,45 @@
+@reference "../index.css";
+
+.dialog {
+  @apply m-auto w-[min(92vw,28rem)] rounded-2xl border border-agent/60 bg-panel p-0 text-slate-100 shadow-2xl;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+.body {
+  @apply p-6;
+}
+
+.title {
+  @apply flex items-center gap-2 text-lg font-bold;
+}
+
+.warning {
+  @apply mt-3 flex gap-2 rounded-xl border border-brand/50 bg-brand/10 p-3 text-xs text-brand;
+}
+
+.field {
+  @apply mt-4 text-xs font-semibold tracking-wide text-muted uppercase;
+}
+
+.value {
+  @apply mt-1 text-sm;
+}
+
+.quote {
+  @apply mt-1 max-h-48 overflow-y-auto rounded-xl border border-line bg-ink p-3 text-sm whitespace-pre-wrap break-words;
+}
+
+.actions {
+  @apply mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end;
+}
+
+.cancel {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line px-4 font-semibold hover:bg-panel-2;
+}
+
+.confirm {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 font-bold text-on-brand hover:brightness-110;
+}
