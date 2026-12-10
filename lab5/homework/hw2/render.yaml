@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hw2-webmcp-copilot-api
+    runtime: node
+    rootDir: lab5/homework/hw2/server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: VOTER_SALT
+        generateValue: true
+      - key: PREVIEW_TOKEN_SECRET
+        generateValue: true
