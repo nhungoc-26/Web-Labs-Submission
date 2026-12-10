@@ -1,0 +1,28 @@
+{
+  "name": "hw3-realtime-chat-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HW3 — Express 5 + Mongoose 8 multi-room chat: Firebase Bearer guard, scoped MongoDB Change Streams → Pusher",
+  "main": "src/server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "seed": "node --env-file-if-exists=.env src/seed.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "firebase-admin": "^13.5.0",
+    "helmet": "^8.1.0",
+    "mongoose": "^8.18.0",
+    "pusher": "^5.2.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.2.0",
+    "supertest": "^7.1.4"
+  }
+}
