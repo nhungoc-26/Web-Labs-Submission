@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: hw1-telemetry-reels-api
+    runtime: node
+    rootDir: lab5/homework/hw1/server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: VOTER_SALT
+        generateValue: true
