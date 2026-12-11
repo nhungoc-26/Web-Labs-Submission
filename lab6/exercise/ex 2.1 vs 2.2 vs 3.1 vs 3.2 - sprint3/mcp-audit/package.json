@@ -1,0 +1,35 @@
+{
+  "name": "lab6-mcp-audit",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "lab6-mcp-audit": "./src/stdio.ts"
+  },
+  "scripts": {
+    "start:stdio": "tsx src/stdio.ts",
+    "start:http": "tsx src/http.ts",
+    "audit": "tsx src/cli.ts ../..",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint src test/*.ts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.15",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "ignore": "^7.0.17",
+    "typescript": "~6.0.3",
+    "zod": "^4.6.7"
+  },
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

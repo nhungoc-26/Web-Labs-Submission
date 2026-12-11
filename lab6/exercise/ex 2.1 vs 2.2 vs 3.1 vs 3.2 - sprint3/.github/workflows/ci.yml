@@ -1,0 +1,89 @@
+# Lab 6 CI gates (Exercise 3.1).
+# GitHub only runs workflows from the repository's root .github/workflows folder. To enable it,
+# copy this file to <repo-root>/.github/workflows/lab6-ci.yml – paths below are repo-root relative.
+name: Lab 6 CI
+
+on:
+  pull_request:
+    paths: ['lab6/**']
+  push:
+    branches: [main]
+    paths: ['lab6/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab6-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ${{ matrix.name }} · typecheck · lint · test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Sprint 1 web
+            dir: 'lab6/exercise/ex 0.1 vs 0.2 - sprint1'
+          - name: Sprint 2 client
+            dir: 'lab6/exercise/ex 1.1 vs 1.2 - sprint2/client'
+          - name: Sprint 2 server
+            dir: 'lab6/exercise/ex 1.1 vs 1.2 - sprint2/server'
+          - name: Sprint 3 mcp-audit
+            dir: 'lab6/exercise/ex 2.1 vs 2.2 vs 3.1 vs 3.2 - sprint3/mcp-audit'
+          - name: Sprint 3 qa-agent
+            dir: 'lab6/exercise/ex 2.1 vs 2.2 vs 3.1 vs 3.2 - sprint3/qa-agent'
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: 1. Static type checking (tsc --noEmit)
+        run: npm run typecheck
+      - name: 2. Linting (ESLint + jsx-a11y)
+        run: npm run lint
+      - name: 3. Vitest unit & integration suites
+        run: npm run test
+
+  audit:
+    name: 4. MCP audit gate (secrets + WCAG buttons)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 'lab6/exercise/ex 2.1 vs 2.2 vs 3.1 vs 3.2 - sprint3/mcp-audit'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run audit
+
+  e2e:
+    name: 5. Playwright E2E (Sprint 1 feed)
+    needs: [verify, audit]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 'lab6/exercise/ex 0.1 vs 0.2 - sprint1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+        env:
+          CI: 'true'
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: 'lab6/exercise/ex 0.1 vs 0.2 - sprint1/playwright-report'
